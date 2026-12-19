@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KYC-GAURD — Multimodal Video-KYC Compliance Portal</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo">KG</div>
+      <div>
+        <h1>KYC-GAURD</h1>
+        <p class="subtitle">Multimodal AI Security for Remote Video-KYC</p>
+      </div>
+    </div>
+    <div class="status-pill" id="apiStatus">
+      <span class="dot"></span>
+      <span id="statusText">Checking API...</span>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="kpis">
+      <div class="card kpi">
+        <span class="label">Total Checks</span>
+        <strong id="kpiTotal">0</strong>
+      </div>
+      <div class="card kpi">
+        <span class="label">Passed</span>
+        <strong class="ok" id="kpiPassed">0</strong>
+      </div>
+      <div class="card kpi">
+        <span class="label">Flagged</span>
+        <strong class="warn" id="kpiFlagged">0</strong>
+      </div>
+      <div class="card kpi">
+        <span class="label">Rejected</span>
+        <strong class="bad" id="kpiRejected">0</strong>
+      </div>
+      <div class="card kpi">
+        <span class="label">Avg Latency</span>
+        <strong id="kpiLatency">0 ms</strong>
+      </div>
+    </section>
+
+    <section class="grid">
+      <div class="card">
+        <h2>Run 6-Step Video-KYC Verification</h2>
+        <p class="muted">Issue a dynamic phrase challenge and evaluate visual, acoustic, and lip-sync authenticity.</p>
+
+        <div class="challenge-box">
+          <div>
+            <span class="label">Step 1 · Dynamic Challenge Phrase</span>
+            <div id="challengePhrase" class="phrase">Click "Issue Challenge"</div>
+            <small id="challengeId" class="muted mono"></small>
+          </div>
+          <button type="button" id="btnChallenge" class="btn secondary">Issue Challenge</button>
+        </div>
+
+        <form id="verifyForm">
+          <label for="applicantName">Applicant Name</label>
+          <input id="applicantName" type="text" placeholder="e.g. Ayesha Khan" required />
+
+          <label for="scenario">Forensics Test Scenario</label>
+          <select id="scenario">
+            <option value="genuine">Genuine Applicant (Live Selfie)</option>
+            <option value="face_swap">Visual Face-Swap Attack</option>
+            <option value="voice_clone">Synthetic Voice Clone (TTS)</option>
+            <option value="lipsync_mismatch">Lip-Sync / Phoneme Offset</option>
+            <option value="borderline">Borderline Low-Light Mobile Video</option>
+          </select>
+
+          <label for="videoFile">Optional Selfie Video Clip (.mp4/.webm)</label>
+          <input id="videoFile" type="file" accept="video/*" />
+
+          <button type="submit" id="btnVerify" class="btn primary">Run Multimodal Verification</button>
+        </form>
+      </div>
+
+      <div class="card" id="resultCard">
+        <h2>Risk Score Fusion Result</h2>
+        <div id="resultEmpty" class="empty">
+          Submit a verification session to inspect branch scores and explainable artifact proof tags.
+        </div>
+        <div id="resultContent" class="hidden">
+          <div class="decision-row">
+            <div>
+              <span class="label">Fused Risk Score (0–100)</span>
+              <div class="score-big" id="resScore">—</div>
+            </div>
+            <div class="badge" id="resDecision">—</div>
+          </div>
+
+          <div class="branches">
+            <div class="branch">
+              <div class="branch-head"><span>Visual Forensics</span><strong id="bVisual">0%</strong></div>
+              <div class="bar"><div id="barVisual" class="fill"></div></div>
+            </div>
+            <div class="branch">
+              <div class="branch-head"><span>Acoustic Forensics</span><strong id="bAcoustic">0%</strong></div>
+              <div class="bar"><div id="barAcoustic" class="fill"></div></div>
+            </div>
+            <div class="branch">
+              <div class="branch-head"><span>Lip-Sync &amp; Fusion</span><strong id="bLipsync">0%</strong></div>
+              <div class="bar"><div id="barLipsync" class="fill"></div></div>
+            </div>
+          </div>
+
+          <div class="meta-line">
+            <span class="mono" id="resSession"></span>
+            <span id="resLatency"></span>
+          </div>
+
+          <h3>Artifact Proof Tags</h3>
+          <ul id="resTags" class="tags"></ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="table-head">
+        <h2>Explainable Compliance Audit Log</h2>
+        <button type="button" id="btnRefresh" class="btn secondary small">Refresh</button>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Session</th>
+              <th>Applicant</th>
+              <th>Scenario</th>
+              <th>Visual / Audio / Sync</th>
+              <th>Risk</th>
+              <th>Decision</th>
+              <th>Latency</th>
+            </tr>
+          </thead>
+          <tbody id="auditRows">
+            <tr><td colspan="7" class="muted">No audit sessions yet.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>KYC-GAURD · Multimodal AI Video-KYC Security</span>
+    <span id="appVersion" class="mono">App Version: loading...</span>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

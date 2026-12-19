@@ -1,0 +1,17 @@
+groups:
+  - name: kyc_gaurd_alerts
+    rules:
+      - alert: HighHTTP5xxErrorRate
+        expr: |
+          (
+            sum(rate(kyc_gaurd_http_requests_total{status=~"5.."}[2m]))
+            /
+            clamp_min(sum(rate(kyc_gaurd_http_requests_total[2m])), 0.001)
+          ) > 0.05
+        for: 2m
+        labels:
+          severity: critical
+          service: kyc-gaurd
+        annotations:
+          summary: "KYC-GAURD HTTP 5xx error rate exceeded 5%"
+          description: "More than 5% of HTTP requests returned 5xx responses over the last 2 minutes."
