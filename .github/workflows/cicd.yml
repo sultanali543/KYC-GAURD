@@ -70,7 +70,7 @@ jobs:
         run: docker build -f docker/Dockerfile.frontend -t ${{ env.FRONTEND_IMAGE }}:${{ steps.vars.outputs.short_sha }} -t ${{ env.FRONTEND_IMAGE }}:latest .
 
       - name: Security scan Backend image with Trivy
-        uses: aquasecurity/trivy-action@0.28.0
+        uses: aquasecurity/trivy-action@v0.36.0
         with:
           image-ref: ${{ env.BACKEND_IMAGE }}:${{ steps.vars.outputs.short_sha }}
           severity: "CRITICAL,HIGH"
@@ -78,7 +78,7 @@ jobs:
           format: "table"
 
       - name: Security scan Frontend image with Trivy
-        uses: aquasecurity/trivy-action@0.28.0
+        uses: aquasecurity/trivy-action@v0.36.0
         with:
           image-ref: ${{ env.FRONTEND_IMAGE }}:${{ steps.vars.outputs.short_sha }}
           severity: "CRITICAL,HIGH"
