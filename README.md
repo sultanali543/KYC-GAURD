@@ -54,6 +54,7 @@ Explainable Audit Log: Stores decisions, latencies, and artifact proof tags in P
 
 2. End-to-End DevOps Architecture
 
+```mermaid
 flowchart LR
   Dev["Developer\n(Feature Branch → PR)"] --> GH["GitHub Repository\n(main branch)"]
   GH --> CI["GitHub Actions CI/CD\n1. ruff + pytest\n2. Multi-Stage Docker Build\n3. Trivy Scan (v0.36.0)"]
@@ -63,6 +64,8 @@ flowchart LR
   K8S --> LOKI["Promtail → Loki (:3100)\nCentralized JSON Logs"]
   PROM --> GRAF["Grafana (:3000)\nLatency, 5xx, CPU/RAM & Logs"]
   LOKI --> GRAF
+```
+
 
 Layer Breakdown
 
@@ -78,6 +81,7 @@ Observability: Continuous Prometheus metric scraping, automated HighHTTP5xxError
 
 3. Repository Structure
 
+```text
 KYC-GAURD/
 ├── .github/workflows/
 │   └── cicd.yml                       # Lint, pytest, Docker build, Trivy scan, GHCR push, K8s deploy
@@ -86,7 +90,7 @@ KYC-GAURD/
 │   ├── Dockerfile.frontend            # Multi-stage non-root nginx-unprivileged image
 │   └── nginx.conf                     # Reverse proxy (/api, /health, /metrics → backend:8000)
 ├── k8s/
-│   ├── namespace.yaml                 # Dedicated `kyc-gaurd` namespace
+│   ├── namespace.yaml                 # Dedicated kyc-gaurd namespace
 │   ├── configmap.yaml                 # Non-secret config (APP_VERSION, thresholds)
 │   ├── secret.yaml.example            # Secret template (never commit real secrets)
 │   ├── postgres.yaml                  # PostgreSQL PVC + Deployment + ClusterIP Service
@@ -122,6 +126,8 @@ KYC-GAURD/
 ├── .env.example                       # Environment variable template
 ├── .gitignore
 └── README.md
+```
+
 
 4. Setup & Quick Start Instructions
 
